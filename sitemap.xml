@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The One-Agent Enterprise — sales site sitemap. Live domain: oneagententerprise.com -->
+<!-- Written 27 Nov 2026. Submit to the search engine at go-live (after deploy). -->
+<!-- NOTE: the guide's own hosted page is NOT listed yet — its live URL does not exist; -->
+<!-- add it here once the hosted guide link is decided, then re-submit. -->
+<!-- The thank-you page is deliberately excluded (noindex). -->
+<!-- The site serves per-language variants via ?lang= (en/es/fr/pt/it) and the -->
+<!-- page head already carries the hreflang alternates (filled from liveDomain), -->
+<!-- so this sitemap lists canonical pages only — that is sufficient. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://oneagententerprise.com/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://oneagententerprise.com/terms.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://oneagententerprise.com/privacy.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://oneagententerprise.com/refund.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>

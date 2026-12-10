@@ -1,0 +1,8 @@
+# The One-Agent Enterprise — robots.txt
+# Written 27 Nov 2026. Place at the domain root at deploy (oneagententerprise.com/robots.txt).
+# The thank-you page is noindex (it also carries a noindex meta tag) — kept out of search.
+User-agent: *
+Allow: /
+Disallow: /thank-you.html
+
+Sitemap: https://oneagententerprise.com/sitemap.xml
