@@ -125,6 +125,10 @@ main { padding-bottom: 20px; }
 .buy .buy-box ul { color: #e2e8f0; }
 .buy .price { font-size: 40px; font-weight: 800; margin: 0 0 16px; }
 .buy .buy-cta { margin: 8px 0 16px; }
+.buy .bundle-box { margin-top: 28px; border: 2px solid var(--gold-light); }
+.buy .bundle-box h3 { margin: 0 0 16px; color: #fff; }
+.buy .buy-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.buy .buy-row .price { margin: 0; }
 .buy .buy-note { font-size: 14px; color: #cbd5e1; margin: 0 0 6px; max-width: none; }
 mark.fillin { background: var(--gold-soft); border-bottom: 2px dashed var(--gold); padding: 0 3px; border-radius: 3px; color: #78350f; font-weight: 600; }
 .buy mark.fillin { color: #78350f; }

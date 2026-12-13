@@ -156,7 +156,7 @@
 
 /* GO-LIVE CONFIG — fills the site from window.GO_LIVE_CONFIG (one place,
    in index.html). Launch window = go-live date + 14 days; recurring sale
-   windows come from saleWindows. Outside a window the site shows $25 only
+   windows come from saleWindows. Outside a window the site shows $35 only
    and the "early-bird offer is off the table" note. Until go-live the
    launch wording stays as authored (generic dates, no placeholder). */
 (function () {
@@ -181,12 +181,12 @@
   function applyGoLive() {
     var cfg = window.GO_LIVE_CONFIG || {};
     var goLive = parseD(cfg.goLiveDate || "");
-    var launch = goLive ? {start: goLive, end: addDays(goLive, 14), price: 19} : null;
+    var launch = goLive ? {start: goLive, end: addDays(goLive, 14), price: 25} : null;
     var wins = [];
     if (launch) wins.push(launch);
     (Array.isArray(cfg.saleWindows) ? cfg.saleWindows : []).forEach(function (w) {
       var s = parseD(w.start || ""), e = parseD(w.end || "");
-      if (s && e) wins.push({start: s, end: e, price: w.price || 19});
+      if (s && e) wins.push({start: s, end: e, price: w.price || 25});
     });
     var today = dayOnly(new Date()), active = null, ended = false;
     wins.forEach(function (w) {
@@ -206,11 +206,22 @@
       offers.forEach(function (el) { el.hidden = false; });
       closed.forEach(function (el) { el.hidden = true; });
     } else if (ended) {
-      prices.forEach(function (el) { el.textContent = "$25"; });
+      prices.forEach(function (el) { el.textContent = "$35"; });
       offers.forEach(function (el) { el.hidden = true; });
       closed.forEach(function (el) { el.hidden = false; });
     }
-    /* Countdown timer: counts down to the end of the active $19 window
+    /* Operator Bundle price: $45 in a sale window, $55 regular — set after
+       the base .price pass above, which also matches the bundle element. */
+    var bundlePrices = document.querySelectorAll("[data-bundle-price]");
+    var bundleClosed = document.querySelectorAll("[data-bundle-closed]");
+    if (active) {
+      bundlePrices.forEach(function (el) { el.textContent = "$45"; });
+      bundleClosed.forEach(function (el) { el.hidden = true; });
+    } else if (ended) {
+      bundlePrices.forEach(function (el) { el.textContent = "$55"; });
+      bundleClosed.forEach(function (el) { el.hidden = false; });
+    }
+    /* Countdown timer: counts down to the end of the active $25 window
        (launch window or recurring sale window, both date-driven from this
        config). The timer goes up at window start and comes off at close:
        when the window has ended the bar hides. Before any date is set it
@@ -265,6 +276,17 @@
       buyBtns.forEach(function (a) { a.setAttribute("href", buyLink); a.removeAttribute("aria-disabled"); });
     } else {
       buyBtns.forEach(function (a) {
+        a.setAttribute("aria-disabled", "true");
+        a.addEventListener("click", function (ev) { ev.preventDefault(); });
+      });
+    }
+    var bundleBtns = document.querySelectorAll('[data-go-live="bundle-link"]');
+    var bundleLinks = cfg.bundleLinks || {};
+    var bundleLink = active ? (bundleLinks.launch || bundleLinks.regular) : bundleLinks.regular;
+    if (bundleLink) {
+      bundleBtns.forEach(function (a) { a.setAttribute("href", bundleLink); a.removeAttribute("aria-disabled"); });
+    } else {
+      bundleBtns.forEach(function (a) {
         a.setAttribute("aria-disabled", "true");
         a.addEventListener("click", function (ev) { ev.preventDefault(); });
       });
