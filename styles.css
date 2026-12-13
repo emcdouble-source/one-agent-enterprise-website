@@ -78,7 +78,15 @@ html[data-active-lang="it"] .lang-inline[data-lang="it"] { display: inline; }
 .brand-name { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; line-height: 1.2; }
 .brand-name small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
 .mainnav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
-.mainnav a { color: var(--ink); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 999px; }
+/* Mobile fix (12 Dec 2026): the active language wrapper inside the nav must
+   itself be a wrapping flex row — as a plain block, its inline links form one
+   unbreakable run that overflows the bar and clips at the right edge. */
+html[data-active-lang="en"] .mainnav .lang-block[data-lang="en"],
+html[data-active-lang="es"] .mainnav .lang-block[data-lang="es"],
+html[data-active-lang="fr"] .mainnav .lang-block[data-lang="fr"],
+html[data-active-lang="pt"] .mainnav .lang-block[data-lang="pt"],
+html[data-active-lang="it"] .mainnav .lang-block[data-lang="it"] { display: flex; flex-wrap: wrap; gap: 4px; }
+.mainnav a { color: var(--ink); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
 .mainnav a:hover { background: var(--bg-soft); text-decoration: none; }
 .lang-switcher { display: flex; gap: 4px; }
 .lang-switcher button { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 5px 10px; font-size: 13px; cursor: pointer; }
@@ -241,12 +249,13 @@ footer .container p { margin: 0 0 8px; }
 .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 .pill.see-all { border-style: dashed; }
 .moment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1080px; }
-.moment-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.moment-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; }
 .moment-card h4 { margin: 0 0 4px; font-size: 17px; color: var(--navy); }
 .moment-route { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
 .moment-caption { font-size: 15px; margin: 0 0 12px; }
 .moment-panel { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
-.mp-row { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13.5px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.mp-row { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13.5px; padding: 5px 0; border-bottom: 1px dashed var(--line); overflow-wrap: anywhere; }
+.mp-row > * { min-width: 0; }
 .mp-row:last-child { border-bottom: 0; }
 .mp-from { font-weight: 700; color: var(--navy); }
 .mp-subject { color: var(--ink); }
@@ -255,7 +264,7 @@ footer .container p { margin: 0 0 8px; }
 .moment-more summary { cursor: pointer; font-weight: 700; color: var(--gold); font-size: 14px; }
 .moment-more p { font-size: 14.5px; margin: 8px 0 0; }
 @media (max-width: 900px) { .moment-grid { grid-template-columns: 1fr 1fr; } .cost-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 720px) { .moment-grid { grid-template-columns: 1fr; } .cost-grid { grid-template-columns: 1fr; } .proof-headline { font-size: 20px; } }
+@media (max-width: 720px) { .moment-grid { grid-template-columns: 1fr; } .cost-grid { grid-template-columns: 1fr; } .proof-headline { font-size: 20px; } .mp-tag { white-space: normal; } }
 
 .recurring-offer { font-size: 15px; color: var(--muted); max-width: 720px; }
 .form-not-live { font-size: 14px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 8px; padding: 12px 16px; max-width: 720px; }
