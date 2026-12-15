@@ -155,10 +155,10 @@
 })();
 
 /* GO-LIVE CONFIG — fills the site from window.GO_LIVE_CONFIG (one place,
-   in index.html). Launch window = go-live date + 14 days; recurring sale
-   windows come from saleWindows. Outside a window the site shows $35 only
-   and the "early-bird offer is off the table" note. Until go-live the
-   launch wording stays as authored (generic dates, no placeholder). */
+   in index.html). Recurring sale windows come from saleWindows. Outside a
+   window the site shows $35 only and, once a window has ended, the
+   "sale-window price is off the table" note. (Launch-window wording was
+   retired 14 Dec 2026; goLiveDate stays empty and no launch copy exists.) */
 (function () {
   var LOCALES = {en: "en-GB", es: "es-ES", fr: "fr-FR", pt: "pt-PT", it: "it-IT"};
   function parseD(s) {
@@ -221,21 +221,17 @@
       bundlePrices.forEach(function (el) { el.textContent = "$55"; });
       bundleClosed.forEach(function (el) { el.hidden = false; });
     }
-    /* Countdown timer: counts down to the end of the active $25 window
-       (launch window or recurring sale window, both date-driven from this
-       config). The timer goes up at window start and comes off at close:
-       when the window has ended the bar hides. Before any date is set it
-       shows the static "14 days from launch" line — never a fake countdown. */
+    /* Countdown timer: counts down to the end of the active $25 sale
+       window (date-driven from this config). The timer goes up at window
+       start and comes off at close; outside a window the bar stays hidden.
+       (The static launch-price lines were retired 14 Dec 2026 — there is
+       no launch window; goLiveDate stays empty.) */
     var bar = document.getElementById("timer-bar");
     var live = document.querySelector("[data-timer-live]");
-    var nodate = document.querySelector("[data-timer-nodate]");
-    var future = document.querySelector("[data-timer-future]");
     function showTimer(which) {
       if (!bar) return;
       bar.hidden = !which;
       if (live) live.hidden = which !== "live";
-      if (nodate) nodate.hidden = which !== "nodate";
-      if (future) future.hidden = which !== "future";
     }
     function pad(n) { return (n < 10 ? "0" : "") + n; }
     function tick() {
@@ -254,11 +250,7 @@
       set("[data-countdown-secs]", pad(s));
     }
     if (active) { showTimer("live"); tick(); setInterval(tick, 1000); }
-    else if (ended) { showTimer(null); }
-    else if (launch) {
-      document.querySelectorAll("[data-timer-future-date]").forEach(function (el) { el.textContent = fmt(launch.start, langOf(el)); });
-      showTimer("future");
-    } else { showTimer("nodate"); }
+    else { showTimer(null); }
     if (cfg.liveDomain) {
       var dom = String(cfg.liveDomain).replace(/^https?:\/\//, "").replace(/\/$/, "");
       document.querySelectorAll("[data-go-live-domain]").forEach(function (el) {
