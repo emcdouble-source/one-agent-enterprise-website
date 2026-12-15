@@ -13,7 +13,7 @@ permissions:
 network: defaults
 tools:
   github:
-    toolsets: [default]
+    toolsets: [default, actions]
 safe-outputs:
   create-issue:
     max: 1
