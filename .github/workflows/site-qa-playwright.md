@@ -16,7 +16,13 @@ tools:
 safe-outputs:
   create-issue:
     max: 1
+  threat-detection:
+    max-ai-credits: 200
 max-ai-credits: 200
+max-daily-ai-credits: 1000
+engine:
+  id: copilot
+  model: gpt-6-luna
 model-routing: false
 ---
 

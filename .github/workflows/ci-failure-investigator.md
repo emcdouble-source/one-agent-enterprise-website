@@ -3,6 +3,7 @@ on:
   workflow_run:
     workflows: ["secret-scan"]
     types: [completed]
+    conclusion: failure
     branches: [main]
 permissions:
   contents: read
@@ -20,7 +21,13 @@ safe-outputs:
   noop:
     max: 1
     report-as-issue: false
+  threat-detection:
+    max-ai-credits: 150
 max-ai-credits: 150
+max-daily-ai-credits: 1000
+engine:
+  id: copilot
+  model: gpt-6-luna
 model-routing: false
 ---
 
