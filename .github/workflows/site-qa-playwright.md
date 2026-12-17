@@ -1,8 +1,7 @@
 ---
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 13 * * 1"
+  schedule: weekly on monday
 permissions:
   contents: read
   issues: read
