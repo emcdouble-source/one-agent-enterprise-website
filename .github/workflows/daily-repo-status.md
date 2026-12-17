@@ -13,6 +13,7 @@ safe-outputs:
   create-issue:
     max: 1
 max-ai-credits: 100
+model-routing: false
 ---
 
 # Daily Repo Status Report

@@ -17,6 +17,7 @@ safe-outputs:
   create-issue:
     max: 1
 max-ai-credits: 200
+model-routing: false
 ---
 
 # Site QA — oneagententerprise.com (Playwright, built-in CLI tool)

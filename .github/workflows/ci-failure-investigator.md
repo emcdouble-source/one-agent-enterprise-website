@@ -21,6 +21,7 @@ safe-outputs:
     max: 1
     report-as-issue: false
 max-ai-credits: 150
+model-routing: false
 ---
 
 # CI Failure Investigator
