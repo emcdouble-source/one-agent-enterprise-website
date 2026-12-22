@@ -1981,10 +1981,7 @@
 <p class="form-note">Leggiamo ogni messaggio e rispondiamo entro 1 giorno lavorativo.</p>
 <p class="form-not-live">Questo modulo non è ancora attivo — invierà una volta lanciata la guida. Torna dopo il lancio.</p>
 </div>
-<form class="guide-form" action="https://formsubmit.co/" data-go-live="contact-email" method="POST">
-<input type="hidden" name="_subject" value="Guide enquiry">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="thank-you.html">
+<form class="guide-form" id="oae-form" data-go-live="contact-email" method="POST">
 <label class="lang-block" data-lang="en" for="cname">Name</label>
 <label class="lang-block" data-lang="es" for="cname">Nombre</label>
 <label class="lang-block" data-lang="fr" for="cname">Nom</label>
@@ -2005,6 +2002,14 @@
 <textarea id="cmessage" name="message" required></textarea>
 <button type="submit"><span class="lang-inline" data-lang="en">Send</span><span class="lang-inline" data-lang="es">Enviar</span><span class="lang-inline" data-lang="fr">Envoyer</span><span class="lang-inline" data-lang="pt">Enviar</span><span class="lang-inline" data-lang="it">Invia</span></button>
 </form>
+<div class="form-thanks" id="oae-thanks" hidden>
+<div class="lang-block" data-lang="en"><h3>Thank you.</h3><p>Your message was sent. We read every message and reply as soon as we can.</p></div>
+<div class="lang-block" data-lang="es"><h3>Gracias.</h3><p>Tu mensaje fue enviado. Leemos cada mensaje y respondemos tan pronto como podemos.</p></div>
+<div class="lang-block" data-lang="fr"><h3>Merci.</h3><p>Votre message a été envoyé. Nous lisons chaque message et répondons dès que possible.</p></div>
+<div class="lang-block" data-lang="pt"><h3>Obrigado.</h3><p>A sua mensagem foi enviada. Lemos cada mensagem e respondemos assim que pudermos.</p></div>
+<div class="lang-block" data-lang="it"><h3>Grazie.</h3><p>Il tuo messaggio è stato inviato. Leggiamo ogni messaggio e rispondiamo appena possibile.</p></div>
+</div>
+<p class="form-status" id="oae-status" role="status" aria-live="polite" hidden></p>
 </div></section>
 
 <section class="final-cta"><div class="container">

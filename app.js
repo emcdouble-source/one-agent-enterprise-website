@@ -285,8 +285,39 @@
     }
     var form = document.querySelector('form[data-go-live="contact-email"]');
     if (form) {
-      if (cfg.contactEmail) form.setAttribute("action", "https://formsubmit.co/" + encodeURIComponent(cfg.contactEmail));
-      else form.addEventListener("submit", function (ev) { ev.preventDefault(); });
+      // House mailer (Form Delivery Standard, 21 Dec 2026): in-page submit to
+      // the OAE form Worker (Cloudflare Email Service -> cfg.contactEmail's
+      // mailbox); the in-page thank-you shows only on a confirmed ok:true.
+      // FormSubmit removed (defect #270).
+      var ERR = { en: "Something went wrong \u2014 please try again.", es: "Algo sali\u00f3 mal \u2014 int\u00e9ntalo de nuevo.", fr: "Un probl\u00e8me est survenu \u2014 veuillez r\u00e9essayer.", pt: "Algo correu mal \u2014 tente novamente.", it: "Qualcosa \u00e8 andato storto \u2014 riprova." };
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        var status = document.getElementById("oae-status");
+        if (btn) btn.disabled = true;
+        if (status) { status.hidden = true; status.textContent = ""; }
+        var payload = {
+          name: (form.querySelector('[name="name"]') || {}).value || "",
+          email: (form.querySelector('[name="email"]') || {}).value || "",
+          message: (form.querySelector('[name="message"]') || {}).value || ""
+        };
+        fetch("https://oae-form-mailer.one-agent-enterprise.workers.dev/", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j || j.ok !== true) throw new Error("not confirmed");
+            form.hidden = true;
+            var thanks = document.getElementById("oae-thanks");
+            if (thanks) thanks.hidden = false;
+          })
+          .catch(function () {
+            if (btn) btn.disabled = false;
+            if (status) {
+              var lang = document.documentElement.getAttribute("data-active-lang") || "en";
+              status.textContent = ERR[lang] || ERR.en;
+              status.hidden = false;
+            }
+          });
+      });
     }
     document.querySelectorAll(".form-not-live").forEach(function (el) { el.hidden = !!cfg.contactEmail; });
     [["terms-url", cfg.termsUrl], ["privacy-url", cfg.privacyUrl], ["refund-url", cfg.refundUrl]].forEach(function (pair) {
