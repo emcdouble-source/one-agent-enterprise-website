@@ -160,7 +160,7 @@ footer .container p { margin: 0 0 8px; }
 /* Thank-you page */
 .thanks { max-width: 720px; margin: 80px auto; padding: 0 20px; }
 .thanks img { width: 56px; height: 56px; }
-.thanks h1 { color: var(--navy); font-size: 30px; }
+.thanks h1, .thanks h2 { color: var(--navy); font-size: 30px; }
 .thanks a { font-weight: 700; }
 
 @media (max-width: 720px) {
