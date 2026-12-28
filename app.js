@@ -210,7 +210,7 @@
       offers.forEach(function (el) { el.hidden = true; });
       closed.forEach(function (el) { el.hidden = false; });
     }
-    /* Operator Bundle price: $45 in a sale window, $55 regular — set after
+    /* Premium Bundle price: $45 in a sale window, $55 regular — set after
        the base .price pass above, which also matches the bundle element. */
     var bundlePrices = document.querySelectorAll("[data-bundle-price]");
     var bundleClosed = document.querySelectorAll("[data-bundle-closed]");
@@ -220,6 +220,18 @@
     } else if (ended) {
       bundlePrices.forEach(function (el) { el.textContent = "$55"; });
       bundleClosed.forEach(function (el) { el.hidden = false; });
+    }
+    /* Standard Bundle price (Coming Soon display): $29 in a sale window,
+       $39 regular — set after the base .price pass above, which also
+       matches this element. */
+    var standardPrices = document.querySelectorAll("[data-standard-price]");
+    var standardClosed = document.querySelectorAll("[data-standard-closed]");
+    if (active) {
+      standardPrices.forEach(function (el) { el.textContent = "$29"; });
+      standardClosed.forEach(function (el) { el.hidden = true; });
+    } else if (ended) {
+      standardPrices.forEach(function (el) { el.textContent = "$39"; });
+      standardClosed.forEach(function (el) { el.hidden = false; });
     }
     /* Countdown timer: counts down to the end of the active $25 sale
        window (date-driven from this config). The timer goes up at window
@@ -314,6 +326,41 @@
             if (status) {
               var lang = document.documentElement.getAttribute("data-active-lang") || "en";
               status.textContent = ERR[lang] || ERR.en;
+              status.hidden = false;
+            }
+          });
+      });
+    }
+    var notifyForm = document.querySelector("form.notify-form");
+    if (notifyForm) {
+      // Audiobook notify-me (24 Dec 2026): same house mailer as the contact
+      // form; the AUDIOBOOK NOTIFY-ME marker in the message is what routes
+      // the signup into the Contact List's audiobook category.
+      var NERR = { en: "Something went wrong \u2014 please try again.", es: "Algo sali\u00f3 mal \u2014 int\u00e9ntalo de nuevo.", fr: "Un probl\u00e8me est survenu \u2014 veuillez r\u00e9essayer.", pt: "Algo correu mal \u2014 tente novamente.", it: "Qualcosa \u00e8 andato storto \u2014 riprova." };
+      notifyForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var btn = notifyForm.querySelector('button[type="submit"]');
+        var status = document.getElementById("notify-status");
+        if (btn) btn.disabled = true;
+        if (status) { status.hidden = true; status.textContent = ""; }
+        var lang = document.documentElement.getAttribute("data-active-lang") || "en";
+        var payload = {
+          name: "Audiobook notify-me",
+          email: (notifyForm.querySelector('[name="email"]') || {}).value || "",
+          message: "AUDIOBOOK NOTIFY-ME \u2014 oneagententerprise.com Coming Soon section (language: " + lang + "). Add this email to the One Agent Enterprise Contact List under the audiobook category."
+        };
+        fetch("https://oae-form-mailer.one-agent-enterprise.workers.dev/", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j || j.ok !== true) throw new Error("not confirmed");
+            notifyForm.hidden = true;
+            var thanks = document.getElementById("notify-thanks");
+            if (thanks) thanks.hidden = false;
+          })
+          .catch(function () {
+            if (btn) btn.disabled = false;
+            if (status) {
+              status.textContent = NERR[lang] || NERR.en;
               status.hidden = false;
             }
           });

@@ -130,6 +130,14 @@ main { padding-bottom: 20px; }
 .buy .buy-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .buy .buy-row .price { margin: 0; }
 .buy .buy-note { font-size: 14px; color: #cbd5e1; margin: 0 0 6px; max-width: none; }
+
+/* Audio edition — Coming Soon bundles + notify list (24 Dec 2026) */
+.buy .audio-soon { margin-top: 28px; border-top: 1px solid rgba(255,255,255,.22); padding-top: 22px; }
+.buy .audio-soon h3 { margin: 0 0 10px; color: #fff; }
+.buy .soon-badge { display: inline-block; background: var(--gold-light); color: var(--navy); font-weight: 700; font-size: 14px; padding: 9px 20px; border-radius: 999px; letter-spacing: .02em; }
+.notify-box { margin-top: 30px; max-width: 640px; }
+.notify-box .notify-lead { font-weight: 600; color: var(--navy); }
+.notify-box .form-thanks h3 { color: var(--navy); }
 mark.fillin { background: var(--gold-soft); border-bottom: 2px dashed var(--gold); padding: 0 3px; border-radius: 3px; color: #78350f; font-weight: 600; }
 .buy mark.fillin { color: #78350f; }
 
@@ -273,3 +281,6 @@ footer .container p { margin: 0 0 8px; }
 .recurring-offer { font-size: 15px; color: var(--muted); max-width: 720px; }
 .form-not-live { font-size: 14px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 8px; padding: 12px 16px; max-width: 720px; }
 a[aria-disabled="true"] { opacity: .55; cursor: not-allowed; text-decoration: none; }
+
+/* Team section (added 24 Dec 2026) — role line inside moment-card reuse. */
+.team-role { font-weight: 600; color: var(--navy); font-size: 14px; margin: 0 0 6px; }
